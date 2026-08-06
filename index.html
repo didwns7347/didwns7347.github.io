@@ -1,20 +1,28 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" class="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Yang — 웹과 제품 사이에서 사용자 경험을 설계하는 개발자 포트폴리오"
+      content="양준수 — iOS · React 개발자 포트폴리오. AI 플랫폼, BI, 실시간 모니터링 프로젝트 이력."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <title>Yang — Portfolio</title>
+    <title>양준수 — Portfolio</title>
+    <script>
+      ;(function () {
+        var stored = localStorage.getItem('theme')
+        if (stored === 'light') document.documentElement.classList.remove('dark')
+        document.documentElement.style.colorScheme =
+          stored === 'light' ? 'light' : 'dark'
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

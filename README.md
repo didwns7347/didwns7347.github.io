@@ -22,4 +22,10 @@ npm run dev
 
 ## 내용 수정
 
-`src/data/portfolio.ts`에서 이름, 소개, 프로젝트, 연락처를 수정하세요.
+- 프로필/스킬: `src/data/profile.ts`
+- 프로젝트 이력: `src/data/projects.ts`
+- 원본 이력서 메모: `docs/gogo-improved.md`
+
+프로젝트 카드 이미지는 `cover` 필드에 경로를 넣으면 됩니다.  
+예: `cover: '/projects/compliance-chatbot/cover.webp'`  
+파일이 없으면 그라데이션 플레이스홀더가 표시됩니다.
