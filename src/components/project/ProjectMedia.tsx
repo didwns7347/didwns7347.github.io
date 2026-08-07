@@ -16,17 +16,21 @@ function toneForId(id: string) {
 type ProjectMediaProps = {
   id: string
   title: string
+  titleId?: string
   cover?: string
   className?: string
   priority?: boolean
+  fit?: 'cover' | 'contain'
 }
 
 export function ProjectMedia({
   id,
   title,
+  titleId,
   cover,
   className = '',
   priority = false,
+  fit = 'cover',
 }: ProjectMediaProps) {
   const [from, to] = toneForId(id)
 
@@ -46,14 +50,19 @@ export function ProjectMedia({
           src={cover}
           alt=""
           loading={priority ? 'eager' : 'lazy'}
-          className="absolute inset-0 size-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04] group-focus-visible:scale-[1.04]"
+          className={`absolute inset-0 size-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04] group-focus-visible:scale-[1.04] ${
+            fit === 'contain' ? 'object-contain' : 'object-cover'
+          }`}
         />
       ) : (
         <div className="absolute inset-0 flex flex-col justify-end p-5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04] group-focus-visible:scale-[1.04]">
           <span className="mb-2 inline-flex w-fit rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5 text-[0.72rem] font-semibold tracking-[0.08em] text-white/80 uppercase backdrop-blur-sm">
             Project
           </span>
-          <span className="max-w-[18ch] font-display text-[clamp(1.05rem,2vw,1.35rem)] font-bold leading-tight tracking-[-0.02em] text-white">
+          <span
+            id={titleId}
+            className="max-w-[18ch] font-display text-[clamp(1.05rem,2vw,1.35rem)] font-bold leading-tight tracking-[-0.02em] text-white"
+          >
             {title}
           </span>
         </div>

@@ -3,6 +3,10 @@ import type { Project } from '../../data/types'
 import { MetaRow } from '../ui/MetaRow'
 import { StackList } from '../ui/StackList'
 import { HighlightList } from './HighlightList'
+import {
+  getProjectDetailImages,
+  ProjectDetailCarousel,
+} from './ProjectDetailCarousel'
 import { ProjectMedia } from './ProjectMedia'
 
 type ProjectDetailProps = {
@@ -30,6 +34,7 @@ function CloseIcon() {
 export function ProjectDetail({ project, onClose }: ProjectDetailProps) {
   const titleId = useId()
   const closeRef = useRef<HTMLButtonElement>(null)
+  const images = project ? getProjectDetailImages(project.cover, project.gallery) : []
 
   useEffect(() => {
     if (!project) return
@@ -66,18 +71,27 @@ export function ProjectDetail({ project, onClose }: ProjectDetailProps) {
         onClick={(event) => event.stopPropagation()}
       >
         <div className="relative shrink-0">
-          <ProjectMedia
-            id={project.id}
-            title={project.title}
-            cover={project.cover}
-            priority
-            className="aspect-[16/9] w-full rounded-none sm:aspect-[16/8]"
-          />
+          {images.length > 0 ? (
+            <ProjectDetailCarousel
+              images={images}
+              title={project.title}
+              titleId={titleId}
+              className="aspect-[16/9] w-full sm:aspect-[16/8]"
+            />
+          ) : (
+            <ProjectMedia
+              id={project.id}
+              title={project.title}
+              titleId={titleId}
+              priority
+              className="aspect-[16/9] w-full rounded-none sm:aspect-[16/8]"
+            />
+          )}
           <button
             ref={closeRef}
             type="button"
             onClick={onClose}
-            className="absolute top-3 right-3 inline-flex size-10 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-ink/60 text-white backdrop-blur-sm transition duration-200 hover:bg-ink/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="absolute top-3 right-3 z-10 inline-flex size-10 cursor-pointer items-center justify-center rounded-full border border-border/40 text-ink/70 transition duration-200 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             aria-label="닫기"
           >
             <CloseIcon />
@@ -87,12 +101,6 @@ export function ProjectDetail({ project, onClose }: ProjectDetailProps) {
         <div className="grid gap-6 overflow-y-auto px-5 py-6 sm:px-8 sm:py-8">
           <div className="grid gap-3 border-b border-border pb-6">
             <MetaRow period={project.period} companyName={project.companyName} />
-            <h2
-              id={titleId}
-              className="m-0 font-display text-[clamp(1.4rem,3vw,1.9rem)] font-bold tracking-[-0.03em]"
-            >
-              {project.title}
-            </h2>
             <StackList items={project.stack} />
           </div>
 
@@ -109,25 +117,6 @@ export function ProjectDetail({ project, onClose }: ProjectDetailProps) {
             </h3>
             <HighlightList items={project.highlights} />
           </div>
-
-          {project.gallery && project.gallery.length > 0 ? (
-            <div className="grid gap-3">
-              <h3 className="m-0 text-[0.78rem] font-semibold tracking-[0.12em] text-ink uppercase">
-                Gallery
-              </h3>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                {project.gallery.map((src) => (
-                  <img
-                    key={src}
-                    src={src}
-                    alt=""
-                    className="aspect-[4/3] w-full rounded-lg border border-border object-cover"
-                    loading="lazy"
-                  />
-                ))}
-              </div>
-            </div>
-          ) : null}
 
           {project.links && project.links.length > 0 ? (
             <div className="flex flex-wrap gap-3 border-t border-border pt-5">
