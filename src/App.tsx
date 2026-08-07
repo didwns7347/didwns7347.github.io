@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { Project } from './data/types'
 import { getProjectById } from './data/projects'
-import { profile } from './data/profile'
 import { Sidebar } from './components/layout/Sidebar'
+import { Footer } from './components/layout/Footer'
 import { ProjectDetail } from './components/project/ProjectDetail'
 import { About } from './components/sections/About'
 import { Hero } from './components/sections/Hero'
@@ -66,9 +66,7 @@ export default function App() {
           <About />
         </main>
 
-        <footer className="border-t border-border px-[clamp(1.25rem,4vw,2.75rem)] py-5 text-[0.84rem] text-ink-muted">
-          © {new Date().getFullYear()} {profile.name} · {profile.careerLabel}
-        </footer>
+        <Footer />
       </div>
 
       <ProjectDetail project={selected} onClose={closeProject} />
