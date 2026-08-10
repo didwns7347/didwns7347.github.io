@@ -91,7 +91,7 @@ export function ProjectDetail({ project, onClose }: ProjectDetailProps) {
             ref={closeRef}
             type="button"
             onClick={onClose}
-            className="absolute top-3 right-3 z-10 inline-flex size-10 cursor-pointer items-center justify-center rounded-full border border-border/40 text-ink/70 transition duration-200 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="absolute top-3 right-3 z-10 inline-flex size-10 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/45 text-white backdrop-blur-sm transition duration-200 hover:bg-black/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             aria-label="닫기"
           >
             <CloseIcon />

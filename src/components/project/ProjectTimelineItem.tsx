@@ -1,4 +1,4 @@
-import type { Project } from '../../data/types'
+import { PROJECT_TYPE_LABELS, type Project } from '../../data/types'
 import { StackList } from '../ui/StackList'
 
 type ProjectTimelineItemProps = {
@@ -25,6 +25,20 @@ function ChevronIcon() {
   )
 }
 
+function ProjectTypeBadge({
+  type,
+  className = '',
+}: {
+  type: Project['type']
+  className?: string
+}) {
+  return (
+    <span className={`pill-accent px-2.5 py-0.5 text-[0.72rem] ${className}`}>
+      {PROJECT_TYPE_LABELS[type]}
+    </span>
+  )
+}
+
 export function ProjectTimelineItem({
   project,
   onSelect,
@@ -40,7 +54,12 @@ export function ProjectTimelineItem({
         <div className="grid gap-3 p-4 sm:p-5">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <time className="text-[0.78rem] font-semibold text-accent">{project.period}</time>
+              <div className="flex flex-wrap items-center gap-2">
+                <time className="text-[0.78rem] font-semibold text-accent">
+                  {project.period}
+                </time>
+                <ProjectTypeBadge type={project.type} />
+              </div>
               <h3 className="m-0 mt-1 font-display text-[1.05rem] font-bold tracking-[-0.02em] sm:text-[1.12rem]">
                 {project.title}
               </h3>
@@ -86,9 +105,7 @@ export function ProjectTimelineItem({
       <span className="min-w-0 flex-1 truncate text-[0.92rem] font-medium text-ink group-hover:text-accent">
         {project.title}
       </span>
-      <span className="hidden shrink-0 text-[0.78rem] text-ink-muted sm:inline">
-        {project.stack.slice(0, 3).join(' · ')}
-      </span>
+      <ProjectTypeBadge type={project.type} className="hidden shrink-0 sm:inline-flex" />
       <span className="shrink-0 text-ink-muted opacity-0 transition duration-200 group-hover:opacity-100">
         <ChevronIcon />
       </span>

@@ -20,12 +20,6 @@ export function Hero() {
           >
             프로젝트 보기
           </a>
-          <a
-            href="#contact"
-            className="inline-flex min-h-10 cursor-pointer items-center justify-center rounded-lg border border-border bg-surface px-4 text-[0.9rem] font-semibold text-ink transition duration-200 hover:border-border-strong hover:bg-paper-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            연락하기
-          </a>
         </div>
       </div>
     </section>

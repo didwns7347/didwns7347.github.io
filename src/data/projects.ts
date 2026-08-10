@@ -21,6 +21,7 @@ export const projects: Project[] = [
     period: "2026.07 ~ 2026.07",
     companyId: "lotte-innovate",
     companyName: "롯데이노베이트",
+    type: "web front",
     stack: [
       "React",
       "Next.js",
@@ -49,6 +50,7 @@ export const projects: Project[] = [
     period: "2025.04 ~ 2026.06",
     companyId: "lotte-innovate",
     companyName: "롯데이노베이트",
+    type: "web front",
     stack: [
       "React",
       "Next.js",
@@ -83,6 +85,7 @@ export const projects: Project[] = [
     period: "2025.04 ~ 2026.03",
     companyId: "lotte-innovate",
     companyName: "롯데이노베이트",
+    type: "web front",
     stack: [
       "React",
       "Next.js",
@@ -113,6 +116,7 @@ export const projects: Project[] = [
     period: "2025.10 ~ 2025.12",
     companyId: "lotte-innovate",
     companyName: "롯데이노베이트",
+    type: "web front",
     stack: [
       "React",
       "React Query",
@@ -144,6 +148,7 @@ export const projects: Project[] = [
     period: "2025.08 ~ 2025.09",
     companyId: "lotte-innovate",
     companyName: "롯데이노베이트",
+    type: "hybrid",
     stack: [
       "Swift",
       "Objective-C",
@@ -170,6 +175,7 @@ export const projects: Project[] = [
     period: "2025.02 ~ 2025.05",
     companyId: "lotte-innovate",
     companyName: "롯데이노베이트",
+    type: "web front",
     stack: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
     summary:
       "사용자 정의 체크리스트 기반으로 문서(텍스트, PDF, Word) 업로드 시 LLM이 위배 항목 분석·식별 후 시각화하는 문서 점검 서비스.",
@@ -185,6 +191,7 @@ export const projects: Project[] = [
     period: "2024.12 ~ 2025.02",
     companyId: "lotte-innovate",
     companyName: "롯데이노베이트",
+    type: "web front",
     stack: ["Next.js", "React"],
     summary:
       "그룹사 전용 AI 플랫폼을 외부 서비스로 확장. 기능 분리, 로그인, 2FA 인증, 회원가입 개발.",
@@ -196,6 +203,7 @@ export const projects: Project[] = [
     period: "2024.07 ~ 2024.11",
     companyId: "lotte-innovate",
     companyName: "롯데이노베이트",
+    type: "hybrid",
     stack: ["Cordova", "Swift Concurrency", "Unit Test"],
     summary:
       "Cordova 기반 프레임워크 개선 및 AI 플랫폼 모바일 앱 개발. WebView 기반 웹앱, 캡처 방지·위변조 감지·UIActivityViewController 연동.",
@@ -212,6 +220,7 @@ export const projects: Project[] = [
     period: "2024.03 ~ 2024.05",
     companyId: "lotte-innovate",
     companyName: "롯데이노베이트",
+    type: "ios native",
     stack: ["Swift", "Objective-C", "Firebase"],
     summary: "사내 푸시 알림 솔루션 iOS SDK 개선 및 SwiftUI 테스트앱 개발.",
     highlights: [
@@ -225,6 +234,7 @@ export const projects: Project[] = [
     period: "2023.12 ~ 2024.02",
     companyId: "lotte-innovate",
     companyName: "롯데이노베이트",
+    type: "ios native",
     stack: ["Objective-C", "Go", "Node.js", "Docker"],
     summary:
       "STF 오픈소스 개선·커스터마이징 R&D. WDA(WebDriverAgent) 개선 담당.",
@@ -239,6 +249,7 @@ export const projects: Project[] = [
     period: "2023.10 ~ 2026.02",
     companyId: "lotte-innovate",
     companyName: "롯데이노베이트",
+    type: "hybrid",
     stack: ["Objective-C", "Cordova"],
     summary: "롯데 그룹사 모바일 사원증 앱 운영, 개발 및 유지보수.",
     highlights: ["롯데 그룹사 모바일 사원증 앱 운영·개발·유지보수"],
@@ -249,6 +260,7 @@ export const projects: Project[] = [
     period: "2023.03 ~ 2023.09",
     companyId: "markany",
     companyName: "(주)마크애니",
+    type: "ios native",
     stack: ["SwiftUI", "Combine", "MVVM", "TDD"],
     summary:
       "카메라 제어 전용 신규 앱 개발. SwiftUI, Combine, ViewModel 의존성 추상화 후 Unit Test 작성.",
@@ -265,6 +277,7 @@ export const projects: Project[] = [
     period: "2022.03 ~ 2022.10",
     companyId: "markany",
     companyName: "(주)마크애니",
+    type: "ios native",
     stack: ["Swift", "MVP", "RxSwift", "MVVM"],
     summary:
       "Objective-C 기반 문서 DRM 앱 운영·단독 Swift 리팩토링. MVC → MVP → RxSwift MVVM.",
@@ -280,6 +293,7 @@ export const projects: Project[] = [
     period: "2022.01 ~ 2023.10",
     companyId: "markany",
     companyName: "(주)마크애니",
+    type: "ios native",
     stack: ["iOS", "MDM"],
     summary:
       "비콘, GPS 기반 iOS MDM 프로파일 카메라 제어 앱 유지보수, 앱스토어 정기 업데이트.",
@@ -293,6 +307,7 @@ export const projects: Project[] = [
     period: "2022.01 ~ 2022.08",
     companyId: "markany",
     companyName: "(주)마크애니",
+    type: "ios native",
     stack: ["iOS", "MDM"],
     summary: "애플 모바일 기기 제어 솔루션 적용 앱 유지보수.",
     highlights: ["애플 모바일 기기 제어 솔루션 적용 앱 유지보수"],
@@ -303,6 +318,7 @@ export const projects: Project[] = [
     period: "2021.10 ~ 2021.12",
     companyId: "markany",
     companyName: "(주)마크애니",
+    type: "ios native",
     stack: ["Objective-C", "Swift"],
     summary:
       "DRM 앱과 문서 중앙화 서버 연동. 암호화 문서 다운로드·편집·업로드 (입사 후 첫 iOS 프로젝트, 2명 협업).",

@@ -96,7 +96,7 @@ export function ProjectDetailCarousel({
           <button
             type="button"
             onClick={goPrev}
-            className="absolute top-1/2 left-3 z-10 inline-flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-border/40 text-ink/70 transition duration-200 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="absolute top-1/2 left-3 z-10 inline-flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/45 text-white backdrop-blur-sm transition duration-200 hover:bg-black/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             aria-label="이전 이미지"
           >
             <ChevronIcon direction="left" />
@@ -104,7 +104,7 @@ export function ProjectDetailCarousel({
           <button
             type="button"
             onClick={goNext}
-            className="absolute top-1/2 right-3 z-10 inline-flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-border/40 text-ink/70 transition duration-200 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="absolute top-1/2 right-3 z-10 inline-flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/45 text-white backdrop-blur-sm transition duration-200 hover:bg-black/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             aria-label="다음 이미지"
           >
             <ChevronIcon direction="right" />
@@ -116,7 +116,7 @@ export function ProjectDetailCarousel({
                 type="button"
                 onClick={() => setIndex(dotIndex)}
                 className={`size-2 cursor-pointer rounded-full transition duration-200 ${
-                  dotIndex === index ? 'bg-ink' : 'bg-ink/35 hover:bg-ink/55'
+                  dotIndex === index ? 'bg-white' : 'bg-white/40 hover:bg-white/60'
                 }`}
                 aria-label={`${dotIndex + 1}번째 이미지 보기`}
                 aria-current={dotIndex === index ? 'true' : undefined}
