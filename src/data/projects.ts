@@ -16,21 +16,45 @@ export const companies: Company[] = [
 
 export const projects: Project[] = [
   {
+    id: "hr-ai-chatbot",
+    title: "롯데 그룹 인사 정보 시스템 AX",
+    period: "2026.09 ~ 2026.10",
+    companyId: "lotte-innovate",
+    companyName: "롯데이노베이트",
+    type: "web front",
+    stack: [
+      "React",
+      "Vite",
+      "TypeScript",
+      "Tailwind CSS",
+      "TanStack Query",
+      "React Router",
+      "React Hook Form",
+      "Zod",
+      "SSE",
+      "MSW",
+      "Docker",
+      "Nginx",
+    ],
+    summary:
+      "롯데 그룹 인사 정보 시스템에 AI 질의 서비스를 새로 도입하는 웹 애플리케이션 개발. 내부 폐쇄망 전용 환경에서 채팅으로 인사 데이터를 요약·조회하는 화면과, 가입 승인·접속 로그 점검 같은 보안 요건을 반영한 관리자 기능을 구현.",
+    highlights: [
+      "채팅 UX: 새/지난 대화 목록(날짜별 그룹), 대화명 변경·삭제, 답변 복사·재생성, 질의 이력, @ 멘션 자동완성·다중 선택, 답변 속 인물명 기반 프로필 다이얼로그, 대화별 파일 업로드·삭제",
+      "SSE 스트리밍: 서버 이벤트를 순서 누적해 답변·사고 과정·도구 실행·조회 조건 카드를 실시간 표시하고, 프레임 단위 렌더링으로 성능 최적화. 종료 신호 기반 완료 판정, 비정상 종료 시 오류 안내·답변 보존, 화면 이동·새 요청 시 이전 요청 자동 취소",
+      "인증·계정: 로그인, 회원가입 신청(관리자 승인제), 토큰 기반 세션, 사용자명·비밀번호 변경",
+      "관리자 기능: 가입 승인/반려·권한 변경·계정 비활성화·비밀번호 초기화(필터·페이지네이션), 질의·접속 로그 조회·상세(질의 전문·도구 실행 결과) 및 CSV·PDF 내보내기",
+      "개발·배포: MSW API 목업으로 백엔드 병행 개발, Vitest 스트림 파싱 테스트, Docker·Nginx(HTTPS) 개발/운영 이미지 패키징",
+    ],
+    featured: true,
+  },
+  {
     id: "compliance-chatbot",
     title: "롯데 그룹 AI 플랫폼 컴플라이언스 점검 챗봇",
     period: "2026.07 ~ 2026.07",
     companyId: "lotte-innovate",
     companyName: "롯데이노베이트",
     type: "web front",
-    stack: [
-      "React",
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "Jotai",
-      "Context API",
-      "SSE",
-    ],
+    stack: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Jotai", "Context API", "SSE"],
     summary:
       "롯데 그룹 AI 플랫폼 내 컴플라이언스(준법) 점검용 프리미엄 챗봇 웹 애플리케이션 개발. 공통 채팅 UI를 확장해 시스템 프롬프트·입력 가이드 적용, 관리자 설정, 웹 검색 기반 답변·출처 조회 등 점검 전용 플로우를 구현.",
     highlights: [
@@ -51,14 +75,7 @@ export const projects: Project[] = [
     companyId: "lotte-innovate",
     companyName: "롯데이노베이트",
     type: "web front",
-    stack: [
-      "React",
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "Radix UI",
-      "SSE",
-    ],
+    stack: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Radix UI", "SSE"],
     summary:
       "롯데 그룹 AI 플랫폼 내 이미지·영상 생성 및 편집 기능을 제공하는 Vision Studio 웹 애플리케이션 개발. 이미지 생성, 영상 생성, 이미지 편집·확장, 영상 병합·연장·변환, 갤러리 관리 등 AI 기반 멀티미디어 제작 기능 구현.",
     highlights: [
@@ -117,16 +134,7 @@ export const projects: Project[] = [
     companyId: "lotte-innovate",
     companyName: "롯데이노베이트",
     type: "web front",
-    stack: [
-      "React",
-      "React Query",
-      "Next.js",
-      "TypeScript",
-      "WebRTC",
-      "WebSocket",
-      "Zustand",
-      "ApexCharts",
-    ],
+    stack: ["React", "React Query", "Next.js", "TypeScript", "WebRTC", "WebSocket", "Zustand", "ApexCharts"],
     summary:
       "공항철도 전 구간 CCTV 실시간 모니터링과 AI 기반 혼잡도 분석 대시보드. WebRTC 저지연 스트리밍, WebSocket 실시간 혼잡도/알람, 시계열 분석·엑셀 리포트 제공.",
     highlights: [
@@ -135,11 +143,7 @@ export const projects: Project[] = [
       "지도형 대시보드: 카메라 위치, 혼잡도 색상, 호버 시 WebRTC 미니 플레이어",
       "실시간 알람: Framer Motion AnimatePresence, 상태별 on/off 설정",
     ],
-    gallery: [
-      "/images/cctv/cctv01.png",
-      "/images/cctv/cctv02.png",
-      "/images/cctv/cctv03.png",
-    ],
+    gallery: ["/images/cctv/cctv01.png", "/images/cctv/cctv02.png", "/images/cctv/cctv03.png"],
     featured: true,
   },
   {
@@ -149,18 +153,8 @@ export const projects: Project[] = [
     companyId: "lotte-innovate",
     companyName: "롯데이노베이트",
     type: "hybrid",
-    stack: [
-      "Swift",
-      "Objective-C",
-      "Cordova",
-      "React",
-      "Async/Await",
-      "Use Case",
-      "DI",
-      "WKWebView",
-    ],
-    summary:
-      "기존 AI플랫폼에 모바일 회의록 기능 추가. iOS 녹음 모듈 구현 및 React API 개발.",
+    stack: ["Swift", "Objective-C", "Cordova", "React", "Async/Await", "Use Case", "DI", "WKWebView"],
+    summary: "기존 AI플랫폼에 모바일 회의록 기능 추가. iOS 녹음 모듈 구현 및 React API 개발.",
     highlights: [
       "iOS 네이티브 녹음: AVAudioRecorder + Use Case 패턴, Clean Architecture 적용",
       "Swift Concurrency: async/await로 권한·녹음·인터럽트 처리, 콜백 지옥 제거",
@@ -193,8 +187,7 @@ export const projects: Project[] = [
     companyName: "롯데이노베이트",
     type: "web front",
     stack: ["Next.js", "React"],
-    summary:
-      "그룹사 전용 AI 플랫폼을 외부 서비스로 확장. 기능 분리, 로그인, 2FA 인증, 회원가입 개발.",
+    summary: "그룹사 전용 AI 플랫폼을 외부 서비스로 확장. 기능 분리, 로그인, 2FA 인증, 회원가입 개발.",
     highlights: ["로그인·2FA·회원가입 프론트엔드 개발"],
   },
   {
@@ -236,8 +229,7 @@ export const projects: Project[] = [
     companyName: "롯데이노베이트",
     type: "ios native",
     stack: ["Objective-C", "Go", "Node.js", "Docker"],
-    summary:
-      "STF 오픈소스 개선·커스터마이징 R&D. WDA(WebDriverAgent) 개선 담당.",
+    summary: "STF 오픈소스 개선·커스터마이징 R&D. WDA(WebDriverAgent) 개선 담당.",
     highlights: [
       "iOS 버전 업데이트로 화면 캡처 미지원 → WDA API로 대응",
       "터치 이벤트 딜레이 2초 → 0.2초 수준으로 개선",
@@ -262,8 +254,7 @@ export const projects: Project[] = [
     companyName: "(주)마크애니",
     type: "ios native",
     stack: ["SwiftUI", "Combine", "MVVM", "TDD"],
-    summary:
-      "카메라 제어 전용 신규 앱 개발. SwiftUI, Combine, ViewModel 의존성 추상화 후 Unit Test 작성.",
+    summary: "카메라 제어 전용 신규 앱 개발. SwiftUI, Combine, ViewModel 의존성 추상화 후 Unit Test 작성.",
     highlights: [
       "SwiftUI·Combine으로 UI 및 데이터 처리 개선",
       "ViewModel Unit Test, Mock 활용, 테스트 커버리지·코드 품질 향상",
@@ -279,8 +270,7 @@ export const projects: Project[] = [
     companyName: "(주)마크애니",
     type: "ios native",
     stack: ["Swift", "MVP", "RxSwift", "MVVM"],
-    summary:
-      "Objective-C 기반 문서 DRM 앱 운영·단독 Swift 리팩토링. MVC → MVP → RxSwift MVVM.",
+    summary: "Objective-C 기반 문서 DRM 앱 운영·단독 Swift 리팩토링. MVC → MVP → RxSwift MVVM.",
     highlights: [
       "ViewController 6,000라인 이상 → 약 800라인 축소",
       "20개 타겟 분기 코드를 익스텐션으로 분리",
@@ -295,11 +285,8 @@ export const projects: Project[] = [
     companyName: "(주)마크애니",
     type: "ios native",
     stack: ["iOS", "MDM"],
-    summary:
-      "비콘, GPS 기반 iOS MDM 프로파일 카메라 제어 앱 유지보수, 앱스토어 정기 업데이트.",
-    highlights: [
-      "비콘·GPS 기반 iOS MDM 카메라 제어 앱 유지보수 및 앱스토어 정기 업데이트",
-    ],
+    summary: "비콘, GPS 기반 iOS MDM 프로파일 카메라 제어 앱 유지보수, 앱스토어 정기 업데이트.",
+    highlights: ["비콘·GPS 기반 iOS MDM 카메라 제어 앱 유지보수 및 앱스토어 정기 업데이트"],
   },
   {
     id: "ios-mdm",
@@ -320,8 +307,7 @@ export const projects: Project[] = [
     companyName: "(주)마크애니",
     type: "ios native",
     stack: ["Objective-C", "Swift"],
-    summary:
-      "DRM 앱과 문서 중앙화 서버 연동. 암호화 문서 다운로드·편집·업로드 (입사 후 첫 iOS 프로젝트, 2명 협업).",
+    summary: "DRM 앱과 문서 중앙화 서버 연동. 암호화 문서 다운로드·편집·업로드 (입사 후 첫 iOS 프로젝트, 2명 협업).",
     highlights: [
       "UITableView로 서버 디렉토리 UI, Stack으로 뒤로 가기",
       "REST API: 디렉토리 열람, 암호화 문서 다운로드·복호화·수정·업로드",

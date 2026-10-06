@@ -87,10 +87,7 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
               >
                 {profile.name}
               </a>
-              <p className="mt-1 mb-0 text-[0.82rem] font-semibold tracking-[0.06em] text-accent uppercase">
-                iOS · React Developer
-              </p>
-              <p className="mt-2 mb-0 text-[0.88rem] leading-relaxed text-ink-soft">
+              <p className="mt-1 mb-0 text-[0.88rem] leading-relaxed text-ink-soft">
                 {profile.careerLabel}
               </p>
             </div>
