@@ -49,7 +49,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={() => setThemeState(toggleTheme())}
-      className="inline-flex size-9 cursor-pointer items-center justify-center rounded-lg border border-border bg-surface text-ink-soft transition duration-200 hover:border-border-strong hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      className="focus-ring inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-ink-soft transition duration-200 hover:bg-paper-2 hover:text-ink"
       aria-label={theme === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환'}
     >
       {theme === 'dark' ? <SunIcon /> : <MoonIcon />}

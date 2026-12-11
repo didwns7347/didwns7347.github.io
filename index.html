@@ -1,26 +1,23 @@
 <!doctype html>
-<html lang="ko" class="dark">
+<html lang="ko">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="양준수 — iOS · React 개발자 포트폴리오. AI 플랫폼, BI, 실시간 모니터링 프로젝트 이력."
+      content="양준수 — iOS · React 프론트엔드 개발자 포트폴리오. 하이브리드 앱, 생성형 AI 서비스, BI·실시간 모니터링 프로젝트 이력."
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
     />
-    <title>양준수 — Portfolio</title>
+    <title>양준수 — 이력서 · 경력기술서</title>
     <script>
       ;(function () {
         var stored = localStorage.getItem('theme')
-        if (stored === 'light') document.documentElement.classList.remove('dark')
-        document.documentElement.style.colorScheme =
-          stored === 'light' ? 'light' : 'dark'
+        if (stored === 'dark') document.documentElement.classList.add('dark')
+        document.documentElement.style.colorScheme = stored === 'dark' ? 'dark' : 'light'
       })()
     </script>
   </head>

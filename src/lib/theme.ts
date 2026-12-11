@@ -9,7 +9,7 @@ export function getStoredTheme(): Theme | null {
 }
 
 export function getActiveTheme(): Theme {
-  return getStoredTheme() ?? 'dark'
+  return getStoredTheme() ?? 'light'
 }
 
 export function applyTheme(theme: Theme) {

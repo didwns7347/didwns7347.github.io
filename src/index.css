@@ -3,56 +3,61 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-display: 'Archivo', sans-serif;
-  --font-body: 'Space Grotesk', sans-serif;
-  --color-ink: #09090b;
-  --color-ink-soft: #52525b;
-  --color-ink-muted: #a1a1aa;
-  --color-paper: #fafafa;
-  --color-paper-2: #f4f4f5;
+  --font-display: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  --font-body: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  --color-ink: #191f28;
+  --color-ink-soft: #4e5968;
+  --color-ink-muted: #8b95a1;
+  --color-paper: #f9fafb;
+  --color-paper-2: #f2f4f6;
   --color-surface: #ffffff;
-  --color-accent: #2563eb;
-  --color-accent-soft: #dbeafe;
-  --color-border: #e4e4e7;
-  --color-border-strong: #d4d4d8;
-  --color-grid-line: #e4e4e7;
-  --color-scrim: rgba(9, 9, 11, 0.5);
-  --color-shadow: rgba(9, 9, 11, 0.06);
-  --color-shadow-lg: rgba(9, 9, 11, 0.18);
+  --color-accent: #3182f6;
+  --color-accent-strong: #1b64da;
+  --color-accent-soft: #e8f3ff;
+  --color-border: #e5e8eb;
+  --color-border-strong: #d1d6db;
+  --color-grid-line: #e5e8eb;
+  --color-scrim: rgba(0, 0, 0, 0.45);
+  --color-shadow: rgba(0, 27, 55, 0.06);
+  --color-shadow-lg: rgba(0, 27, 55, 0.16);
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .dark {
-  --color-ink: #fafafa;
-  --color-ink-soft: #a1a1aa;
-  --color-ink-muted: #71717a;
-  --color-paper: #09090b;
-  --color-paper-2: #18181b;
-  --color-surface: #141416;
-  --color-accent: #3b82f6;
-  --color-accent-soft: #1e3a5f;
-  --color-border: #27272a;
-  --color-border-strong: #3f3f46;
-  --color-grid-line: #27272a;
+  --color-ink: #f2f4f6;
+  --color-ink-soft: #b0b8c1;
+  --color-ink-muted: #8b95a1;
+  --color-paper: #101013;
+  --color-paper-2: #2c2c35;
+  --color-surface: #18181d;
+  --color-accent: #4593fc;
+  --color-accent-strong: #6aa9fd;
+  --color-accent-soft: #1b2a42;
+  --color-border: #2c2f36;
+  --color-border-strong: #3d414a;
+  --color-grid-line: #2c2f36;
   --color-scrim: rgba(0, 0, 0, 0.65);
   --color-shadow: rgba(0, 0, 0, 0.35);
-  --color-shadow-lg: rgba(0, 0, 0, 0.5);
+  --color-shadow-lg: rgba(0, 0, 0, 0.55);
   color-scheme: dark;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 1.5rem;
-    color-scheme: dark;
-  }
-
-  html:not(.dark) {
+    scroll-padding-top: 5rem;
     color-scheme: light;
   }
 
+  html.dark {
+    color-scheme: dark;
+  }
+
   body {
-    @apply m-0 min-w-80 bg-paper font-body text-ink antialiased;
+    @apply m-0 min-w-80 bg-surface font-body text-ink antialiased;
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+    overflow-wrap: break-word;
     transition:
       background-color 0.25s var(--ease-out-expo),
       color 0.25s var(--ease-out-expo);
@@ -78,11 +83,15 @@
 }
 
 @utility pill {
-  @apply inline-flex items-center rounded-full border border-border bg-surface px-3 py-1 text-[0.82rem] font-medium text-ink-soft transition duration-200;
+  @apply inline-flex items-center rounded-lg bg-paper-2 px-2.5 py-1 text-[0.8rem] font-medium text-ink-soft;
 }
 
 @utility pill-accent {
-  @apply inline-flex items-center rounded-full border border-accent/20 bg-accent-soft px-3 py-1 text-[0.82rem] font-semibold text-accent transition duration-200;
+  @apply inline-flex items-center rounded-lg bg-accent-soft px-2.5 py-1 text-[0.8rem] font-semibold text-accent;
+}
+
+@utility focus-ring {
+  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
 }
 
 @utility hero-grid {
@@ -97,6 +106,37 @@
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 12mm;
+  }
+
+  /* 인쇄·PDF 저장은 항상 라이트 테마로 */
+  html.dark {
+    --color-ink: #191f28;
+    --color-ink-soft: #4e5968;
+    --color-ink-muted: #8b95a1;
+    --color-paper: #f9fafb;
+    --color-paper-2: #f2f4f6;
+    --color-surface: #ffffff;
+    --color-accent: #3182f6;
+    --color-accent-soft: #e8f3ff;
+    --color-border: #e5e8eb;
+    color-scheme: light;
+  }
+
+  html {
+    font-size: 13px;
+  }
+
+  body {
+    background: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 }
 
