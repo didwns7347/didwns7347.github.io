@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { Project } from './data/types'
-import { profile } from './data/profile'
 import { getProjectById } from './data/projects'
 import { ProjectDetail } from './components/project/ProjectDetail'
 import { Career } from './components/resume/Career'
@@ -9,19 +8,6 @@ import { ProjectHistory } from './components/resume/ProjectHistory'
 import { Records } from './components/resume/Records'
 import { Skills, Strengths } from './components/resume/Skills'
 import { Toolbar } from './components/resume/Toolbar'
-
-function Signature() {
-  const now = new Date()
-  return (
-    <footer className="mt-16 border-t border-border pt-8 text-center text-[0.94rem] text-ink-soft break-inside-avoid">
-      <p className="m-0">위에 기재한 사항은 사실과 다름없음을 확인합니다.</p>
-      <p className="m-0 mt-3 tabular-nums">
-        {now.getFullYear()}년 {now.getMonth() + 1}월
-      </p>
-      <p className="m-0 mt-1 text-[1.02rem] font-semibold text-ink">{profile.name}</p>
-    </footer>
-  )
-}
 
 export default function App() {
   const [selected, setSelected] = useState<Project | null>(null)
@@ -66,7 +52,6 @@ export default function App() {
           <Skills />
           <Records />
           <ProjectHistory onShowImages={openProject} />
-          <Signature />
         </article>
       </main>
 
